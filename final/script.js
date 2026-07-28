@@ -6,6 +6,8 @@ const storyForm = document.querySelector("#story-form");
 const apiKeyInput = document.querySelector("#api-key");
 const genreInput = document.querySelector("#genre");
 const storyIdeaInput = document.querySelector("#story-idea");
+const createButton = document.querySelector("#create-button");
+const createButtonLabel = document.querySelector("#create-button-label");
 const storyPanel = document.querySelector("#story-panel");
 const storyOutput = document.querySelector("#story-output");
 
@@ -92,6 +94,35 @@ function getStoryMarkdown(data) {
   return markdown;
 }
 
+function setLoading(isLoading) {
+  createButton.disabled = isLoading;
+  createButtonLabel.textContent = isLoading
+    ? "Creating your story…"
+    : "Create my story";
+  storyPanel.setAttribute("aria-busy", String(isLoading));
+
+  if (!isLoading) {
+    return;
+  }
+
+  const loadingState = document.createElement("div");
+  loadingState.className = "loading-state";
+  loadingState.setAttribute("role", "status");
+
+  const spinner = document.createElement("div");
+  spinner.className = "loading-spinner";
+  spinner.setAttribute("aria-hidden", "true");
+
+  const message = document.createElement("p");
+  message.className = "loading-message";
+  message.textContent = "Creating your story…";
+
+  loadingState.append(spinner, message);
+  storyOutput.replaceChildren(loadingState);
+  storyPanel.classList.remove("has-story");
+  storyPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function renderStory(markdown) {
   if (!window.marked || !window.DOMPurify) {
     throw new Error("The Markdown libraries did not load.");
@@ -128,6 +159,8 @@ storyForm.addEventListener("submit", async (event) => {
     return;
   }
 
+  setLoading(true);
+
   try {
     const prompt = buildPrompt(storyOptions);
     const markdown = await generateStory(storyOptions.apiKey, prompt);
@@ -135,5 +168,7 @@ storyForm.addEventListener("submit", async (event) => {
   } catch (error) {
     console.error("Story generation failed.", error);
     showError();
+  } finally {
+    setLoading(false);
   }
 });

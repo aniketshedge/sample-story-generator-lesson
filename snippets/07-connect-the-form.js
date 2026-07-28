@@ -12,6 +12,8 @@ storyForm.addEventListener("submit", async (event) => {
     return;
   }
 
+  setLoading(true);
+
   try {
     const prompt = buildPrompt(storyOptions);
     const markdown = await generateStory(storyOptions.apiKey, prompt);
@@ -19,5 +21,7 @@ storyForm.addEventListener("submit", async (event) => {
   } catch (error) {
     console.error("Story generation failed.", error);
     showError();
+  } finally {
+    setLoading(false);
   }
 });

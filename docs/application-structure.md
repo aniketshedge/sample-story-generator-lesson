@@ -2,12 +2,14 @@
 
 ## Overview
 
-Story Spark is a static single-page application. The browser reads the learner's three inputs, creates a structured prompt, sends one request to Gemini, and safely displays the returned Markdown.
+Story Spark is a static single-page application. The browser reads the learner's three inputs, shows a loading state, creates a structured prompt, sends one request to Gemini, and safely displays the returned Markdown.
 
 ```text
 API key + genre + optional idea
                 ↓
           buildPrompt()
+                ↓
+        setLoading(true)
                 ↓
          generateStory()
                 ↓
@@ -18,6 +20,8 @@ API key + genre + optional idea
           renderStory()
                 ↓
      Marked → DOMPurify → page
+                ↓
+       setLoading(false)
 ```
 
 ## Files in each application version
@@ -45,6 +49,10 @@ Sends a `POST` request to Gemini with `fetch()` and waits for the JSON response.
 ### `getStoryMarkdown(data)`
 
 Reads the returned text from Gemini's nested candidates, content, and parts data. It also detects a missing or empty story.
+
+### `setLoading(isLoading)`
+
+Disables and relabels the submit button, updates `aria-busy`, and shows a spinner with an accessible status message while the request is running. A `finally` block restores the interface after either success or failure.
 
 ### `renderStory(markdown)`
 

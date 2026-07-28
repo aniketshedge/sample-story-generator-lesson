@@ -8,5 +8,7 @@ const storyForm = document.querySelector("#story-form");
 const apiKeyInput = document.querySelector("#api-key");
 const genreInput = document.querySelector("#genre");
 const storyIdeaInput = document.querySelector("#story-idea");
+const createButton = document.querySelector("#create-button");
+const createButtonLabel = document.querySelector("#create-button-label");
 const storyPanel = document.querySelector("#story-panel");
 const storyOutput = document.querySelector("#story-output");

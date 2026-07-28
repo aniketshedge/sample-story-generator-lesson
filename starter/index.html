@@ -87,8 +87,8 @@
               ></textarea>
             </div>
 
-            <button class="create-button" type="submit">
-              <span>Create my story</span>
+            <button id="create-button" class="create-button" type="submit">
+              <span id="create-button-label">Create my story</span>
               <span class="button-spark" aria-hidden="true">✦</span>
             </button>
           </form>
@@ -103,6 +103,7 @@
           id="story-panel"
           class="story-panel"
           aria-labelledby="story-panel-title"
+          aria-busy="false"
         >
           <div class="story-panel-header">
             <h2 id="story-panel-title">Your story</h2>
@@ -111,7 +112,12 @@
             </div>
           </div>
 
-          <div id="story-output" class="story-output" tabindex="-1">
+          <div
+            id="story-output"
+            class="story-output"
+            tabindex="-1"
+            aria-live="polite"
+          >
             <div class="empty-state">
               <div class="empty-illustration" aria-hidden="true">
                 <span class="moon">☾</span>

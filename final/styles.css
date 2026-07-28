@@ -259,6 +259,14 @@ textarea:focus {
   outline-offset: 3px;
 }
 
+.create-button:disabled,
+.create-button:disabled:hover {
+  background: #9485c5;
+  box-shadow: none;
+  cursor: wait;
+  transform: none;
+}
+
 .button-spark {
   font-size: 1.05rem;
 }
@@ -416,6 +424,37 @@ textarea:focus {
   line-height: 1.6;
 }
 
+.loading-state {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: min(330px, 78%);
+  place-items: center;
+  color: var(--muted);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.loading-spinner {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 20px;
+  border: 5px solid rgba(119, 86, 216, 0.16);
+  border-top-color: var(--purple);
+  border-right-color: var(--coral);
+  border-radius: 50%;
+  animation: spin 850ms linear infinite;
+  box-shadow: 0 8px 24px rgba(91, 62, 183, 0.12);
+}
+
+.loading-message {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.18rem;
+}
+
 .story-panel.has-story .story-output {
   animation: reveal-story 440ms ease both;
 }
@@ -489,6 +528,12 @@ textarea:focus {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 

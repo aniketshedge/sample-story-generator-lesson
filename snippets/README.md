@@ -11,8 +11,8 @@ The completed result should match `final/script.js`.
 3. `03-build-the-prompt.js` — use a conditional and template literal.
 4. `04-call-gemini.js` — send the asynchronous API request.
 5. `05-extract-the-story.js` — navigate nested response data.
-6. `06-display-the-story.js` — render safe Markdown and show basic errors.
-7. `07-connect-the-form.js` — connect all the functions to the submit event.
+6. `06-display-the-story.js` — show the loading state, render safe Markdown, and show basic errors.
+7. `07-connect-the-form.js` — connect the functions and restore the interface after each request.
 
 ## Quick check
 
