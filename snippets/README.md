@@ -1,0 +1,26 @@
+# JavaScript snippets
+
+Copy these snippets into `starter/script.js` in numerical order. Before adding snippet 01, remove the temporary starter listener beneath the opening comment.
+
+The completed result should match `final/script.js`.
+
+## Order
+
+1. `01-select-page-elements.js` — save references to the form and its elements.
+2. `02-read-story-options.js` — collect and clean the learner's choices.
+3. `03-build-the-prompt.js` — use a conditional and template literal.
+4. `04-call-gemini.js` — send the asynchronous API request.
+5. `05-extract-the-story.js` — navigate nested response data.
+6. `06-display-the-story.js` — render safe Markdown and show basic errors.
+7. `07-connect-the-form.js` — connect all the functions to the submit event.
+
+## Quick check
+
+After all seven snippets are present:
+
+1. Open `starter/index.html` directly in a browser.
+2. Enter an API key and choose a genre.
+3. Leave the idea blank for a surprise, or enter a short idea.
+4. Select **Create my story**.
+
+Do not paste a real API key into a JavaScript file, screenshot, message, or Git commit.

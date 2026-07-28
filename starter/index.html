@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Create a one-of-a-kind AI story from a genre and one small idea."
+    />
+    <title>AI Story Generator</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="styles.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/marked@18.0.7/lib/marked.umd.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/dompurify@3.4.12/dist/purify.min.js"
+    ></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <main class="workspace">
+        <section class="creator-panel" aria-labelledby="page-title">
+          <h1 id="page-title">Create a <span class="highlight">story with AI.</span></h1>
+          <p class="intro">
+            Pick a genre, add a spark of inspiration—or leave it blank for a
+            surprise. Your story is only one click away.
+          </p>
+
+          <form id="story-form" class="story-form" autocomplete="off">
+            <div class="field">
+              <div class="label-row">
+                <label for="api-key">Gemini API key</label>
+                <a
+                  class="helper-link"
+                  href="https://aistudio.google.com/app/apikey"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Get a key <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <div class="input-wrap">
+                <span class="field-icon" aria-hidden="true">⌁</span>
+                <input
+                  id="api-key"
+                  name="api-key"
+                  type="password"
+                  placeholder="Paste your key here"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="genre">Choose a genre</label>
+              <div class="select-wrap">
+                <span class="field-icon" aria-hidden="true">◇</span>
+                <select id="genre" name="genre">
+                  <option value="Adventure">Adventure</option>
+                  <option value="Fantasy">Fantasy</option>
+                  <option value="Mystery">Mystery</option>
+                  <option value="Science fiction">Science fiction</option>
+                  <option value="Comedy">Comedy</option>
+                  <option value="Surprise me">Surprise me</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="story-idea">Your story idea</label>
+                <span class="optional-label">Optional</span>
+              </div>
+              <textarea
+                id="story-idea"
+                name="story-idea"
+                rows="4"
+                maxlength="500"
+                placeholder="Describe any idea you have for the story. Leave it blank to be surprised!"
+              ></textarea>
+            </div>
+
+            <button class="create-button" type="submit">
+              <span>Create my story</span>
+              <span class="button-spark" aria-hidden="true">✦</span>
+            </button>
+          </form>
+
+          <p class="privacy-reminder">
+            <span aria-hidden="true">◉</span>
+            Keep personal details out of your story idea.
+          </p>
+        </section>
+
+        <section
+          id="story-panel"
+          class="story-panel"
+          aria-labelledby="story-panel-title"
+        >
+          <div class="story-panel-header">
+            <h2 id="story-panel-title">Your story</h2>
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div id="story-output" class="story-output" tabindex="-1">
+            <div class="empty-state">
+              <div class="empty-illustration" aria-hidden="true">
+                <span class="moon">☾</span>
+                <span class="book">📖</span>
+                <span class="star star-one">✦</span>
+                <span class="star star-two">·</span>
+              </div>
+              <p class="empty-title">A blank page is full of possibilities.</p>
+              <p>Choose your ingredients and let the story begin.</p>
+            </div>
+          </div>
+
+          <div class="paper-fold" aria-hidden="true"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
