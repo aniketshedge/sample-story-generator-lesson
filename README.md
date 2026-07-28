@@ -22,11 +22,15 @@ Create an API key in [Google AI Studio](https://aistudio.google.com/app/apikey).
 sample-story-generator-lesson/
 ├── starter/                 Styled starting point for learners
 │   ├── index.html
+│   ├── index-explained.md
 │   ├── styles.css
-│   └── script.js
+│   ├── styles-explained.md
+│   ├── script.js
+│   └── script-explained.md
 ├── snippets/                Numbered JavaScript additions
 │   ├── README.md
-│   └── 01-... through 07-...
+│   ├── 01-... through 07-...
+│   └── Matching *-explained.md guides
 ├── final/                   Complete working application
 │   ├── index.html
 │   ├── styles.css
@@ -38,6 +42,12 @@ sample-story-generator-lesson/
 ```
 
 Start with `starter/`, add the files from `snippets/` in numerical order, and compare the result with `final/`.
+
+Each code file in `starter/` has a matching `*-explained.md` companion that breaks the source into manageable chunks and explains what each part does.
+
+Open the [HTML breakdown](starter/index-explained.md), [CSS breakdown](starter/styles-explained.md), or [JavaScript breakdown](starter/script-explained.md).
+
+The [snippets index](snippets/README.md) links each numbered JavaScript addition to its corresponding explanation.
 
 ## Current technical choices
 
@@ -56,9 +66,3 @@ The API key is read from a password field only when a story is requested. The ap
 A frontend-only application cannot keep an API key secret. The password field only prevents casual on-screen viewing. Use this version for a controlled proof of concept, use a temporary restricted key where practical, and never commit a real key.
 
 Do not enter names, contact information, school details, or other personal information in the story-idea field.
-
-## Scope
-
-The first version deliberately excludes a backend, accounts, saved stories, rewrite controls, story-length controls, generated graphics, Mermaid diagrams, and advanced error handling.
-
-See [docs/application-structure.md](docs/application-structure.md) for the application flow and function responsibilities.

@@ -14,6 +14,18 @@ The completed result should match `final/script.js`.
 6. `06-display-the-story.js` — show the loading state, render safe Markdown, and show basic errors.
 7. `07-connect-the-form.js` — connect the functions and restore the interface after each request.
 
+## Explanations
+
+Each JavaScript snippet has a companion that reproduces its code in ordered chunks and explains the ideas used:
+
+1. [Selecting page elements](01-select-page-elements-explained.md)
+2. [Reading story options](02-read-story-options-explained.md)
+3. [Building the prompt](03-build-the-prompt-explained.md)
+4. [Calling Gemini](04-call-gemini-explained.md)
+5. [Extracting the story](05-extract-the-story-explained.md)
+6. [Displaying application states](06-display-the-story-explained.md)
+7. [Connecting the complete flow](07-connect-the-form-explained.md)
+
 ## Quick check
 
 After all seven snippets are present:
