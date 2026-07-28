@@ -4,6 +4,8 @@
 
 Story Spark is a static single-page application. The browser reads the learner's three inputs, shows a loading state, creates a structured prompt, sends one request to Gemini, and safely displays the returned Markdown.
 
+See the [application flow diagrams](application-flow.md) for GitHub-rendered overview and detailed component diagrams.
+
 ```text
 API key + genre + optional idea
                 ↓

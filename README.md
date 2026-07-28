@@ -49,6 +49,8 @@ Open the [HTML breakdown](starter/index-explained.md), [CSS breakdown](starter/s
 
 The [snippets index](snippets/README.md) links each numbered JavaScript addition to its corresponding explanation.
 
+The [application flow diagrams](docs/application-flow.md) show both the high-level component pipeline and the detailed JavaScript function flow. GitHub renders the Mermaid diagrams directly in the documentation; the application itself does not depend on Mermaid.
+
 ## Current technical choices
 
 - Plain HTML, CSS, and JavaScript
